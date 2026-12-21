@@ -1,18 +1,7 @@
 #!/bin/bash
-# macOS double-click launcher.
-# First run downloads the Whisper large-v3 model (~3GB) automatically.
-# To reuse a model you already have:  export WHISPER_MODEL=/path/to/faster-whisper-large-v3
-cd "$(dirname "$0")"
-echo "==============================================="
-echo " Arabic Subtitle SOP"
-echo " Processing files in inbox/ ..."
-echo "==============================================="
-python3 run.py
-echo ""
-echo "Done. Results are in outputs/:"
-echo "  <name>.srt           subtitles"
-echo "  <name>.txt           plain text"
-echo "  <name>.warnings.txt  segments to review by hand"
-echo ""
-echo "Press Enter to close."
-read
+cd "$(dirname "$0")" || exit 1
+.venv/bin/python run.py "$@"
+code=$?
+if [ $code -eq 0 ] && command -v open >/dev/null; then open outputs; fi
+if [ -t 0 ]; then read -r -n 1 -p "按任意键关闭"; echo; fi
+exit $code
